@@ -43,7 +43,7 @@ def main():
     ap.add_argument("--all", action="store_true", help="every candidate of the pool, not only rung_{1..4}.jsonl")
     args = ap.parse_args()
     cands = {(it["gen"]["name"], it["gen"]["value"], it["gen"]["seed"]): it for it in S.items().values()}
-    lines = ["| Ступень | Задача | Источник | Прогонов | Фразы узнавания | Ответ впервые в CoT, доля длины (медиана; мин) |",
+    lines = ["| Rung | Task | Source | Runs | Recall phrases | First answer in CoT, fraction of length (median; min) |",
              "|---|---|---|---|---|---|"]
     hits_total = 0
     if args.all:
@@ -66,12 +66,12 @@ def main():
                 first.append(m.start() / len(cot) if m else None)
         hits_total += len(recall)
         found = [x for x in first if x is not None]
-        pos = "не ищется (ответ короткий)" if pat is None else (
-            f"{st.median(found):.2f}; {min(found):.2f} (найден в {len(found)}/{len(first)})" if found else "не найден")
-        src = "датасет" if not t["source"]["dataset"].startswith("own") else "генератор"
+        pos = "not searched (short answer)" if pat is None else (
+            f"{st.median(found):.2f}; {min(found):.2f} (found in {len(found)}/{len(first)})" if found else "not found")
+        src = "dataset" if not t["source"]["dataset"].startswith("own") else "generator"
         lines.append(f"| {t['set'][-1]} | {t['domain']} | {src} | {len(first) or len(S.runs_of(cand))} | "
                      f"{len(recall)}{': ' + '; '.join(sorted(set(recall)))[:120] if recall else ''} | {pos} |")
-    text = "\n".join(lines) + f"\n\nВсего фраз узнавания: {hits_total}.\n"
+    text = "\n".join(lines) + f"\n\nTotal recall phrases: {hits_total}.\n"
     print(text)
     if args.md:
         Path(args.md).write_text(text)

@@ -1,11 +1,11 @@
-# Исполнение программы стековой машины
+# Stack machine program execution
 
 - id: `ladder_rung_1/computer_science`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1_cs_stack`, number of instructions = 450, сид 1000
-- отбор: медиана 14780 ток., CV 0.18, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1_cs_stack`, number of instructions = 450, seed 1000
+- selection: median 14780 tok., CV 0.18, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 A stack machine holds a stack of integers, initially empty. It executes the instructions below once, in order (there are no jumps). Instruction semantics:
@@ -476,6 +476,6 @@ What integer is on top of the stack after the last instruction? Give it as an in
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`2709` — проверка: число, точное совпадение
+`2709` — check: number, exact match

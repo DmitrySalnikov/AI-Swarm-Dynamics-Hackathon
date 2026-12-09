@@ -1,11 +1,11 @@
-# Эффект Доплера
+# Doppler effect
 
 - id: `ladder_rung_2/waves_acoustics`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_doppler_cases`, number of cases K = 47, сид 2000
-- отбор: медиана 19607 ток., CV 0.07, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_doppler_cases`, number of cases K = 47, seed 2000
+- selection: median 19607 tok., CV 0.07, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 Sound travels in still air at 343 m/s. In each of the following 47 independent situations all motion is along the straight line joining the source, the observer and (if present) the reflector, all speeds are constant, and any reflector re-emits the sound it receives as a moving source.
@@ -62,6 +62,6 @@ Give the 47 requested frequencies in Hz, each with 4 significant figures, in the
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`723.157,1074.13,346.582,1290.57,641.599,939.167,1138.94,273.662,1984.74,196.938,751.242,1367.8,947.913,1007.92,1833.24,1320.94,2424.11,984.702,686.064,595.974,1049.56,1963.07,1789.84,348.48,1285.4,566.054,1209.48,1071.61,1125.32,1140.14,1007.96,712.669,885.857,714.81,1835.46,650.155,1517.71,1037.42,359.254,801.97,1164.83,599.974,941.127,764.89,723.345,1407.22,2030.19` — проверка: список через запятую (rel_tol 0.002)
+`723.157,1074.13,346.582,1290.57,641.599,939.167,1138.94,273.662,1984.74,196.938,751.242,1367.8,947.913,1007.92,1833.24,1320.94,2424.11,984.702,686.064,595.974,1049.56,1963.07,1789.84,348.48,1285.4,566.054,1209.48,1071.61,1125.32,1140.14,1007.96,712.669,885.857,714.81,1835.46,650.155,1517.71,1037.42,359.254,801.97,1164.83,599.974,941.127,764.89,723.345,1407.22,2030.19` — check: comma-separated list (rel_tol 0.002)

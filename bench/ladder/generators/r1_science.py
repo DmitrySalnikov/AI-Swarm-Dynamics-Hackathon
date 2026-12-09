@@ -370,17 +370,17 @@ def verify_buffer(data):
 
 
 GENS = [
-    Gen("r1_bio_translation", "mrna_translation", "biology", "Трансляция мРНК: подсчёт аминокислот",
+    Gen("r1_bio_translation", "mrna_translation", "biology", "mRNA translation: amino acid counting",
         "number of codons", grid=list(range(20, 1601, 10)), probe=(80, 200), make=make_translation,
         verify=verify_translation),
-    Gen("r1_gen_selection", "selection_one_locus", "genetics", "Отбор в однолокусной модели",
+    Gen("r1_gen_selection", "selection_one_locus", "genetics", "Selection in a one-locus model",
         "number of generations", grid=list(range(2, 51)), probe=(5, 14), make=make_selection,
         verify=verify_selection),
-    Gen("r1_chem_mixture", "salt_mixture_heating", "chemistry", "Состав смесей солей по потере массы",
+    Gen("r1_chem_mixture", "salt_mixture_heating", "chemistry", "Salt mixture composition from mass loss",
         "number of samples", grid=list(range(1, 21)), probe=(3, 7), make=make_mixture, verify=verify_mixture),
-    Gen("r1_chem_chain", "synthesis_chain_yields", "chemistry", "Многостадийный синтез с выходами",
+    Gen("r1_chem_chain", "synthesis_chain_yields", "chemistry", "Multi-step synthesis with yields",
         "number of steps", grid=list(range(2, 61)), probe=(6, 16), make=make_chain, verify=verify_chain),
-    Gen("r1_chem_buffer", "buffer_ph", "chemistry", "pH буферных растворов",
+    Gen("r1_chem_buffer", "buffer_ph", "chemistry", "pH of buffer solutions",
         "number of buffer solutions", grid=list(range(1, 121)), probe=(4, 10), make=make_buffer,
         verify=verify_buffer),
 ]

@@ -159,12 +159,12 @@ def _gen(name, domain, title, make, verify, src):
 
 
 GENS = [
-    _gen("r2d_tqa_mechanics", "mechanics", "Пакет задач TheoremQA: механика", make_tqa("mechanics"), verify_tqa,
+    _gen("r2d_tqa_mechanics", "mechanics", "TheoremQA problem batch: mechanics", make_tqa("mechanics"), verify_tqa,
          _src("TheoremQA", f"physics, subfields {TQA_SUB['mechanics']}; problem ids in task data", TQA_URL, "MIT")),
-    _gen("r2d_tqa_modern", "modern_physics", "Пакет задач TheoremQA: атомная, ядерная физика и СТО",
+    _gen("r2d_tqa_modern", "modern_physics", "TheoremQA problem batch: atomic, nuclear physics, and special relativity",
          make_tqa("modern"), verify_tqa,
          _src("TheoremQA", f"physics, subfields {TQA_SUB['modern']}; problem ids in task data", TQA_URL, "MIT")),
-    _gen("r2d_tqa_thermal", "thermal_condensed", "Пакет задач TheoremQA: тепловая и статистическая физика",
+    _gen("r2d_tqa_thermal", "thermal_condensed", "TheoremQA problem batch: thermal and statistical physics",
          make_tqa("thermal"), verify_tqa,
          _src("TheoremQA", f"physics, subfields {TQA_SUB['thermal']}; problem ids in task data", TQA_URL, "MIT")),
 ] + [
@@ -172,10 +172,10 @@ GENS = [
          _src("UGPhysics", f"subject {UGP_SUB[g]}, EN, NV answers; problem indices in task data", UGP_URL,
               "CC BY-NC-SA 4.0"))
     for g, dom, title in [
-        ("thermodynamics", "thermodynamics", "Пакет задач UGPhysics: термодинамика"),
-        ("quantum", "quantum_mechanics", "Пакет задач UGPhysics: квантовая механика"),
-        ("optics", "optics", "Пакет задач UGPhysics: оптика"),
-        ("electromagnetism", "electromagnetism", "Пакет задач UGPhysics: электромагнетизм"),
-        ("atomic", "atomic_physics", "Пакет задач UGPhysics: атомная физика"),
+        ("thermodynamics", "thermodynamics", "UGPhysics problem batch: thermodynamics"),
+        ("quantum", "quantum_mechanics", "UGPhysics problem batch: quantum mechanics"),
+        ("optics", "optics", "UGPhysics problem batch: optics"),
+        ("electromagnetism", "electromagnetism", "UGPhysics problem batch: electromagnetism"),
+        ("atomic", "atomic_physics", "UGPhysics problem batch: atomic physics"),
     ]
 ]

@@ -36,7 +36,7 @@ def main():
     for k in (1, 3, 4):
         inside = [t for t in by_rung[k] if L <= t["mean"] <= U]
         sel[k] = best_set(inside, N) or best_set(by_rung[k], N)
-        notes[k] = "внутри диапазона ступени 2" if best_set(inside, N) else "диапазон ступени 2 не вместил 10 тем"
+        notes[k] = "within rung 2 range" if best_set(inside, N) else "rung 2 range did not fit 10 topics"
     items = S.items()
     OUT_SET.mkdir(exist_ok=True)
     rows = []
@@ -68,7 +68,7 @@ def main():
         m = [t["mean"] for t in sel[k]]
         print(f"rung {k}: {len(sel[k])} tasks, means {min(m):.0f}–{max(m):.0f} (x{max(m) / min(m):.2f}), "
               f"longest run {max(r['length'] for t in sel[k] for r in t['runs'])}"
-              + (f"; {notes[k]}" if k in notes else "; рамка для остальных"))
+              + (f"; {notes[k]}" if k in notes else "; frame for other rungs"))
     allm = [t["mean"] for t in chosen]
     print(f"all 40: means {min(allm):.0f}–{max(allm):.0f} (x{max(allm) / min(allm):.2f})")
 

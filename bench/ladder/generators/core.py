@@ -60,13 +60,13 @@ def verify_gc(data):
 
 
 GENS = [
-    Gen("la_det", "determinant", "linear_algebra", "Определитель целочисленной матрицы", "matrix size n",
+    Gen("la_det", "determinant", "linear_algebra", "Determinant of an integer matrix", "matrix size n",
         grid=list(range(4, 13)), probe=(6, 8), make=make_det, verify=verify_det, rungs=(1, 3, 4)),
     # entry-range variants, to bring the length nearer the target than n = 5 / 6 with entries in [-9, 9]
-    Gen("la_det_e4", "determinant", "linear_algebra", "Определитель целочисленной матрицы", "matrix size n",
+    Gen("la_det_e4", "determinant", "linear_algebra", "Determinant of an integer matrix", "matrix size n",
         grid=list(range(4, 13)), probe=(6, 7), make=partial(make_det, lo=-4, hi=4), verify=verify_det, rungs=(1, 3, 4)),
-    Gen("la_det_e20", "determinant", "linear_algebra", "Определитель целочисленной матрицы", "matrix size n",
+    Gen("la_det_e20", "determinant", "linear_algebra", "Determinant of an integer matrix", "matrix size n",
         grid=list(range(4, 13)), probe=(5, 6), make=partial(make_det, lo=-20, hi=20), verify=verify_det, rungs=(1, 3, 4)),
-    Gen("bio_gc", "gc_count", "biology", "Число G+C в последовательности ДНК", "sequence length L, nt",
+    Gen("bio_gc", "gc_count", "biology", "G+C count in a DNA sequence", "sequence length L, nt",
         grid=list(range(100, 1501, 20)), probe=(200, 400), make=make_gc, verify=verify_gc, rungs=(1, 4)),
 ]

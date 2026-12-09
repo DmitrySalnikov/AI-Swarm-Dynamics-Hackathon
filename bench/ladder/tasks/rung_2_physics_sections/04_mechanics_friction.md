@@ -1,11 +1,11 @@
-# Брусок на трассе с трением
+# Block on a track with friction
 
 - id: `ladder_rung_2/mechanics_friction`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_friction_track`, number of segments N = 19, сид 2000
-- отбор: медиана 18272 ток., CV 0.17, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_friction_track`, number of segments N = 19, seed 2000
+- selection: median 18272 tok., CV 0.17, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 A small block starts at the beginning of segment 1 with speed 12 m/s and slides along a track made of 19 consecutive straight segments (in the direction of motion):
@@ -36,6 +36,6 @@ Find the speed of the block at the end of the last segment, in m/s, with 4 signi
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`10.3037` — проверка: число (rel_tol 0.002)
+`10.3037` — check: number (rel_tol 0.002)

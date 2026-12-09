@@ -24,21 +24,21 @@ TARGET, KEEP, CV_LIMIT = 18000, (15500, 21000), 0.35
 NEW_PER_RUNG = {1: 2, 2: 3, 3: 2}
 RUNG4_GEN, RUNG4_P, RUNG4_NEW = "la_det_e4", 6, 15
 SKIP = {
-    "r1d_sara_tax": "0/5 верных",
-    "r1d_finmath": "0/5 верных",
-    "r2d_tqa_mechanics": "модель узнаёт задачи TheoremQA; низкая длина",
-    "r2d_tqa_thermal": "пачка TheoremQA; длина 4–9 тыс.",
-    "la_det": "заменён вариантом la_det_e4",
-    "la_det_e20": "заменён вариантом la_det_e4",
-    "r1_chem_chain": "длина не зависит от p: 20–32 тыс. при p = 6–16",
-    "r2_layer_refraction": "длина не зависит от p: 24–40 тыс. при p = 2–12",
-    "r2_level_mean_energy": "длина не зависит от p: 20–37 тыс. при p = 14–34",
+    "r1d_sara_tax": "0/5 correct",
+    "r1d_finmath": "0/5 correct",
+    "r2d_tqa_mechanics": "model recognizes TheoremQA problems; low length",
+    "r2d_tqa_thermal": "TheoremQA batch; length 4-9k",
+    "la_det": "replaced by la_det_e4",
+    "la_det_e20": "replaced by la_det_e4",
+    "r1_chem_chain": "length does not depend on p: 20-32k at p = 6-16",
+    "r2_layer_refraction": "length does not depend on p: 24-40k at p = 2-12",
+    "r2_level_mean_energy": "length does not depend on p: 20-37k at p = 14-34",
 }
 # values set from the observed points where the fit is unreliable (noisy points of different instances)
 OVERRIDE_P = {
-    "r2_parallel_wires": (5, "по точкам: p = 5 → 13,6 и 18,8 тыс., p = 6–7 → 25–36 тыс."),
-    "r2_cart_collisions": (36, "по точкам: p = 40–46 → 25–26 тыс., длина ~ p"),
-    "r1_crypto_dh": (701, "по точкам: p = 701 → 15,0 и 15,7 тыс., p = 809 → 39 тыс."),
+    "r2_parallel_wires": (5, "from points: p = 5 -> 13.6 and 18.8k, p = 6-7 -> 25-36k"),
+    "r2_cart_collisions": (36, "from points: p = 40-46 -> 25-26k, length ~ p"),
+    "r1_crypto_dh": (701, "from points: p = 701 -> 15.0 and 15.7k, p = 809 -> 39k"),
 }
 # near misses of rung 2 that failed only by length: re-fitted even though their CV / correctness are fine
 FORCE_REFIT = {"r2_cart_collisions", "r2_parallel_wires", "r2_level_mean_energy", "r2_layer_refraction",
@@ -58,7 +58,7 @@ def main():
     by_gen = {}
     for s in stats:
         by_gen.setdefault(s["name"], []).append(s)
-    items, md = [], ["| Генератор | Ступени | Было: значение, средняя, CV, верно | Новое значение | Новых задач | Почему |",
+    items, md = [], ["| Generator | Rungs | Previous: value, mean, CV, correct | New value | New tasks | Reason |",
                      "|---|---|---|---|---|---|"]
     for name, ss in sorted(by_gen.items()):
         g = gens[name]
@@ -75,21 +75,21 @@ def main():
                 items.append(build(g, RUNG4_P, 4500 + j, "ladder_rung_4", f"{name}_x{j + 1:02d}"))
         rungs = [k for k in g.rungs if k in NEW_PER_RUNG]
         if not rungs:
-            md.append(f"| {name} | 4 | {was} | {RUNG4_P} | {RUNG4_NEW} | шаблон ступени 4 |")
+            md.append(f"| {name} | 4 | {was} | {RUNG4_P} | {RUNG4_NEW} | rung 4 template |")
             continue
         good = n_ok >= 0.8 * n_runs and cv <= CV_LIMIT
         if not good and name not in FORCE_REFIT:
-            md.append(f"| {name} | {','.join(map(str, g.rungs))} | {was} | — | 0 | верно < 80 % или CV > {CV_LIMIT} |")
+            md.append(f"| {name} | {','.join(map(str, g.rungs))} | {was} | — | 0 | correct < 80% or CV > {CV_LIMIT} |")
             continue
         if name in OVERRIDE_P:
             value, why = OVERRIDE_P[name]
         elif KEEP[0] <= mean <= KEEP[1] and name not in FORCE_REFIT:
             best = min(ss, key=lambda s: abs(st.mean(s["lengths"]) - TARGET))  # the instance closest to the target
-            value, why = best["value"], "средняя в норме"
+            value, why = best["value"], "mean within range"
         else:
             pstar, model = calibrate.predict(points(name, [(s["value"], L) for s in ss for L in s["lengths"]]))
             value = min(g.grid, key=lambda v: abs(v - pstar))
-            why = f"подбор на {TARGET} ток. ({model}, p*≈{pstar:.3g})"
+            why = f"fit to {TARGET} tok. ({model}, p*~{pstar:.3g})"
         n_new = 0
         for k in rungs:
             for j in range(NEW_PER_RUNG[k]):

@@ -53,8 +53,8 @@ def main():
                         round(t["std"]), round(t["cv"], 3), max(Ls), sum(r["correct"] for r in t["runs"])])
     per = [sum(t["rung"] == k for t in sel) for k in range(1, 5)]
     means = [t["mean"] for t in sel]
-    title = (f"Черновой выбор: до {N} задач на ступень, темы не повторяются (по ступеням {per[0]} / {per[1]} / {per[2]} / "
-             f"{per[3]}); средняя длина {min(means) / 1000:.1f}–{max(means) / 1000:.1f} тыс., общая цель T = {T}")
+    title = (f"Draft selection: up to {N} tasks per rung, no repeated topics (per rung {per[0]} / {per[1]} / {per[2]} / "
+             f"{per[3]}); mean length {min(means) / 1000:.1f}–{max(means) / 1000:.1f}k, common target T = {T}")
     P.fig3_pool(sel, "fig4_selected_v2", title=title)
     print(f"T = {T}; per rung {per}; means {min(means):.0f}–{max(means):.0f}; -> figures/selected_v2.csv, fig4_selected_v2.svg")
 

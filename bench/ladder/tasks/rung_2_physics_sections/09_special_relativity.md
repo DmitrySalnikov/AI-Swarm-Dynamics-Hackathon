@@ -1,11 +1,11 @@
-# Релятивистское сложение скоростей
+# Relativistic velocity addition
 
 - id: `ladder_rung_2/special_relativity`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_velocity_addition`, number of frames N = 70, сид 2000
-- отбор: медиана 19394 ток., CV 0.20, верно 7/8
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_velocity_addition`, number of frames N = 70, seed 2000
+- selection: median 19394 tok., CV 0.20, correct 7/8
 
-## Условие
+## Statement
 
 ```text
 Inertial frames S0, S1, …, S70 have parallel axes and move along their common x-axis. The velocity of each frame relative to the previous one is given in units of c (positive = along +x):
@@ -85,6 +85,6 @@ Using special relativity, find the velocity of frame S70 relative to S0, in unit
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`1169/1331` — проверка: число, точное совпадение
+`1169/1331` — check: number, exact match

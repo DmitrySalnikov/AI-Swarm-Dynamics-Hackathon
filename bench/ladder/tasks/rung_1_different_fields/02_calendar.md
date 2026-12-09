@@ -1,11 +1,11 @@
-# День недели для григорианских дат
+# Day of the week for Gregorian dates
 
 - id: `ladder_rung_1/calendar`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1_cal_weekday`, number of dates = 64, сид 1000
-- отбор: медиана 18244 ток., CV 0.17, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1_cal_weekday`, number of dates = 64, seed 1000
+- selection: median 18244 tok., CV 0.17, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 For each of the following dates in the Gregorian calendar (extended to all years shown; leap years are years divisible by 4, except years divisible by 100 that are not divisible by 400), find the day of the week.
@@ -80,6 +80,6 @@ Give the 64 weekday names in English (Monday, Tuesday, …), separated by commas
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`Saturday,Saturday,Thursday,Friday,Tuesday,Wednesday,Wednesday,Tuesday,Tuesday,Thursday,Monday,Sunday,Monday,Saturday,Saturday,Thursday,Friday,Monday,Monday,Friday,Sunday,Saturday,Sunday,Tuesday,Thursday,Saturday,Sunday,Wednesday,Thursday,Thursday,Wednesday,Sunday,Thursday,Saturday,Friday,Saturday,Tuesday,Sunday,Sunday,Friday,Saturday,Tuesday,Thursday,Tuesday,Saturday,Monday,Tuesday,Wednesday,Tuesday,Wednesday,Thursday,Tuesday,Sunday,Sunday,Thursday,Sunday,Wednesday,Wednesday,Tuesday,Monday,Wednesday,Friday,Saturday,Thursday` — проверка: список через запятую
+`Saturday,Saturday,Thursday,Friday,Tuesday,Wednesday,Wednesday,Tuesday,Tuesday,Thursday,Monday,Sunday,Monday,Saturday,Saturday,Thursday,Friday,Monday,Monday,Friday,Sunday,Saturday,Sunday,Tuesday,Thursday,Saturday,Sunday,Wednesday,Thursday,Thursday,Wednesday,Sunday,Thursday,Saturday,Friday,Saturday,Tuesday,Sunday,Sunday,Friday,Saturday,Tuesday,Thursday,Tuesday,Saturday,Monday,Tuesday,Wednesday,Tuesday,Wednesday,Thursday,Tuesday,Sunday,Sunday,Thursday,Sunday,Wednesday,Wednesday,Tuesday,Monday,Wednesday,Friday,Saturday,Thursday` — check: comma-separated list

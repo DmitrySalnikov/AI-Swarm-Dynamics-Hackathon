@@ -32,11 +32,11 @@ MEMO = LADDER / "memorisation.json"
 MAX_LEN, LEN_LO, LEN_HI, TARGET = 60000, 10000, 25000, 20000
 CV_MAX, WRONG_SHARE, MAX_RUNS = 0.25, 0.2, 8
 # rung 2 had only 7 passing tasks; the user chose (2026-10-09, option A) to take the three nearest misses
-# ("максимально близкое"): all other filters pass, CV exceeds 0.25 by at most 0.0022
+# (near-threshold): all other filters pass, CV exceeds 0.25 by at most 0.0022
 NEAR_ACCEPT = {
-    "ladder_rung_2/r2_pipeline_bernoulli_v2": "CV чуть выше порога",
-    "ladder_rung_2/r2_ladder_mesh": "CV чуть выше порога",
-    "ladder_rung_2/r2_composite_wall": "CV чуть выше порога",
+    "ladder_rung_2/r2_pipeline_bernoulli_v2": "CV slightly above threshold",
+    "ladder_rung_2/r2_ladder_mesh": "CV slightly above threshold",
+    "ladder_rung_2/r2_composite_wall": "CV slightly above threshold",
 }
 
 
@@ -82,13 +82,13 @@ def stats_of(it):
              no_answer_line=sum(not r["format_ok"] for r in rs), lengths=Ls)
     why = []
     if n < 5:
-        why.append(f"мало прогонов ({n})")
+        why.append(f"too few runs ({n})")
     if s["median"] is not None and not LEN_LO <= s["median"] <= LEN_HI:
-        why.append(f"медиана {s['median']:.0f} вне [{LEN_LO}, {LEN_HI}]")
+        why.append(f"median {s['median']:.0f} outside [{LEN_LO}, {LEN_HI}]")
     if s["cv"] is not None and s["cv"] > CV_MAX:
         why.append(f"CV {s['cv']:.2f} > {CV_MAX}")
     if n and (n - s["correct"]) > WRONG_SHARE * n:
-        why.append(f"верно {s['correct']}/{n}")
+        why.append(f"correct {s['correct']}/{n}")
     s["why"] = why
     s["pass"] = n >= 5 and not why
     s["near"] = NEAR_ACCEPT.get(it["id"]) if not s["pass"] else None
@@ -109,14 +109,14 @@ def fmt_row(s, memo):
     sim = f"{m['sim']:.3f}{flag}" if "sim" in m else "—"
     med = f"{s['median']:.0f}" if s["median"] is not None else "—"
     cv = f"{s['cv']:.2f}" if s["cv"] is not None else "—"
-    status = ("прошёл" if s["pass"] else
-              f"принят как максимально близкий ({'; '.join(s['why'])})" if s["near"] else
-              "пограничный" if s["borderline"] else "нет: " + "; ".join(s["why"]))
+    status = ("passed" if s["pass"] else
+              f"accepted near-threshold ({'; '.join(s['why'])})" if s["near"] else
+              "borderline" if s["borderline"] else "no: " + "; ".join(s["why"]))
     return (f"| {s['set'][-1]} | {s['name']} | {s['value']} | {s['n']} | {med} | {cv} | {s['correct']}/{s['n']} | "
             f"{s['cut']} | {s['no_answer_line']} | {sim} | {status} |")
 
 
-HEADER = ["| Ступень | Кандидат | p | Прогонов | Медиана, ток. | CV | Верно | >60 тыс. | Без ANSWER | Схожесть | Итог |",
+HEADER = ["| Rung | Candidate | p | Runs | Median, tok. | CV | Correct | >60k | No ANSWER | Similarity | Status |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
 
 
@@ -219,11 +219,11 @@ def cmd_final(args):
         if best is None or key < best[0]:
             best = (key, T, sel)
     _, T, sel = best
-    lines = [f"Общая цель T = {T} ток. (медианы ступеней как можно ближе друг к другу)", ""]
+    lines = [f"Common target T = {T} tok. (rung medians as close to each other as possible)", ""]
     for k, chosen in sel.items():
         n = int(k[-1])
-        lines.append(f"### Ступень {n}: выбрано {len(chosen)} из {sum(s['set'] == k for s in S)} допущенных; "
-                     f"медиана медиан {st.median([s['median'] for s in chosen]) if chosen else '—'}")
+        lines.append(f"### Rung {n}: selected {len(chosen)} of {sum(s['set'] == k for s in S)} eligible; "
+                     f"median of medians {st.median([s['median'] for s in chosen]) if chosen else '—'}")
         out = []
         for i, s in enumerate(sorted(chosen, key=lambda s: s["name"])):
             it = dict(its[s["id"]])
@@ -232,9 +232,9 @@ def cmd_final(args):
             it.update(id=f"ladder_rung_{n}/{dom}", set=f"ladder_rung_{n}", domain=dom)
             it.pop("data", None)
             out.append(it)
-            near = f" — принят как максимально близкий: CV {s['cv']:.4f} > {CV_MAX}" if s["near"] else ""
-            lines.append(f"- {dom}: {s['name']} p={s['value']}, медиана {s['median']:.0f}, CV {s['cv']:.2f}, "
-                         f"верно {s['correct']}/{s['n']}{near}")
+            near = f" — accepted near-threshold: CV {s['cv']:.4f} > {CV_MAX}" if s["near"] else ""
+            lines.append(f"- {dom}: {s['name']} p={s['value']}, median {s['median']:.0f}, CV {s['cv']:.2f}, "
+                         f"correct {s['correct']}/{s['n']}{near}")
         (LADDER / f"rung_{n}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out))
         lines.append("")
     text = "\n".join(lines)

@@ -1,11 +1,11 @@
-# Определитель целочисленной матрицы
+# Determinant of an integer matrix
 
 - id: `ladder_rung_4/determinant_10`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `la_det_e4`, matrix size n = 6, сид 4016
-- отбор: медиана 20552 ток., CV 0.17, верно 4/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `la_det_e4`, matrix size n = 6, seed 4016
+- selection: median 20552 tok., CV 0.17, correct 4/5
 
-## Условие
+## Statement
 
 ```text
 Compute the determinant of the following 6×6 integer matrix A.
@@ -23,6 +23,6 @@ Give the exact value as an integer.
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`10537` — проверка: число, точное совпадение
+`10537` — check: number, exact match

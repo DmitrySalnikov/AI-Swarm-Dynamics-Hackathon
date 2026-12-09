@@ -1,11 +1,11 @@
-# Жорданова форма
+# Jordan normal form
 
 - id: `ladder_rung_3/jordan_form`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r3_jordan`, matrix size n = 7, сид 3000
-- отбор: медиана 19309 ток., CV 0.18, верно 4/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r3_jordan`, matrix size n = 7, seed 3000
+- selection: median 19309 tok., CV 0.18, correct 4/5
 
-## Условие
+## Statement
 
 ```text
 Consider the following 7×7 integer matrix A. Its only eigenvalue is 1.
@@ -24,6 +24,6 @@ Determine the Jordan normal form of A. Describe every Jordan block by the pair (
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`1, 4, 1, 2, 1, 1` — проверка: список через запятую, точное совпадение
+`1, 4, 1, 2, 1, 1` — check: comma-separated list, exact match

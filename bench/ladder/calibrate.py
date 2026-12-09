@@ -147,7 +147,7 @@ def cmd_table(args):
     ° no ANSWER line (bare last line used); the fitted value p* and the chosen grid value."""
     gens = generators()
     res = results(gens)
-    lines = ["| Генератор | Ступени | Параметр | Точки: значение → длина | Модель | p* | Выбор | Замечание |",
+    lines = ["| Generator | Rungs | Parameter | Points: value -> length | Model | p* | Selected | Note |",
              "|---|---|---|---|---|---|---|---|"]
     for g in gens.values():
         rows = sorted((v, r["run"], r) for (n, v), rs in res.items() if n == g.name for r in rs)

@@ -1,11 +1,11 @@
-# Ток в ветви лестничной цепи
+# Branch current in a ladder circuit
 
 - id: `ladder_rung_2/dc_circuits_mesh`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_ladder_mesh`, number of loops N = 4, сид 2000
-- отбор: медиана 15840 ток., CV 0.25, верно 7/8 (принята как максимально близкая: CV выше 0,25)
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_ladder_mesh`, number of loops N = 4, seed 2000
+- selection: median 15840 tok., CV 0.25, correct 7/8 (accepted as near-threshold: CV above 0.25)
 
-## Условие
+## Statement
 
 ```text
 A planar ladder network has 4 loops. Its top row consists of nodes A0, A1, …, A4; at the bottom there is a single common wire G of zero resistance. Neighbouring top nodes are joined by resistors, and every top node Ai is joined to G by a vertical branch i. The elements are:
@@ -24,6 +24,6 @@ All batteries are ideal (no internal resistance). Find the current in branch 3, 
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`-0.157767` — проверка: число (rel_tol 0.002)
+`-0.157767` — check: number (rel_tol 0.002)

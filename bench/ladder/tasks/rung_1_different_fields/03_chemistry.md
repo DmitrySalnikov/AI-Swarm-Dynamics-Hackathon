@@ -1,11 +1,11 @@
-# Состав смесей солей по потере массы
+# Salt mixture composition from mass loss
 
 - id: `ladder_rung_1/chemistry`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1_chem_mixture`, number of samples = 5, сид 1000
-- отбор: медиана 17782 ток., CV 0.23, верно 8/8
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1_chem_mixture`, number of samples = 5, seed 1000
+- selection: median 17782 tok., CV 0.23, correct 8/8
 
-## Условие
+## Statement
 
 ```text
 Each sample below is a mixture of exactly two compounds. Every sample is heated strongly until its mass no longer changes. On heating the compounds behave as follows (water vapour and carbon dioxide escape completely; the solid products shown are stable and remain in the residue; nothing else happens):
@@ -32,6 +32,6 @@ For each sample, find the mass percentage of the FIRST-named compound in the ori
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`20.1,74.1,29.9,83.0,41.0` — проверка: список через запятую (rel_tol 0.003)
+`20.1,74.1,29.9,83.0,41.0` — check: comma-separated list (rel_tol 0.003)

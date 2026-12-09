@@ -1,11 +1,11 @@
-# Базис ядра матрицы
+# Basis of the matrix null space
 
 - id: `ladder_rung_3/null_space`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r3_nullspace`, number of columns n = 10, сид 3000
-- отбор: медиана 15716 ток., CV 0.07, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r3_nullspace`, number of columns n = 10, seed 3000
+- selection: median 15716 tok., CV 0.07, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 Consider the following 9×10 integer matrix A.
@@ -26,6 +26,6 @@ Find the canonical basis of the null space {x : A x = 0}: take the free variable
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`3, -3, -1, 1, 0, 0, 0, 0, 0, 0, -1, -2, 1, 0, 2, 1, 0, 0, 0, 0, -3, 0, 3, 0, -3, 0, -3, 1, 0, 0` — проверка: список через запятую, точное совпадение
+`3, -3, -1, 1, 0, 0, 0, 0, 0, 0, -1, -2, 1, 0, 2, 1, 0, 0, 0, 0, -3, 0, 3, 0, -3, 0, -3, 1, 0, 0` — check: comma-separated list, exact match
