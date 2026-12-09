@@ -1,11 +1,11 @@
-# Кратчайшие пути во взвешенном орграфе
+# Shortest paths in a weighted directed graph
 
 - id: `ladder_rung_1/algorithms`
-- источник: own generator in the style of CLRS-Text (dijkstra / floyd_warshall tasks); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1d_shortest_paths`, number of vertices N = 44, сид 1000
-- отбор: медиана 15577 ток., CV 0.16, верно 4/5
+- source: own generator in the style of CLRS-Text (dijkstra / floyd_warshall tasks); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1d_shortest_paths`, number of vertices N = 44, seed 1000
+- selection: median 15577 tok., CV 0.16, correct 4/5
 
-## Условие
+## Statement
 
 ```text
 A weighted directed graph has 44 vertices numbered 0 to 43 and the following 110 directed edges, written `u -> v : w` (an edge from u to v of weight w):
@@ -126,6 +126,6 @@ Find the length of the shortest path from vertex 0 to every vertex (the distance
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`0,21,13,12,25,31,15,28,17,18,22,13,1,11,25,14,25,28,25,7,27,4,20,27,33,14,28,11,17,25,8,23,16,29,27,29,36,25,22,26,31,5,25,26` — проверка: список через запятую, точное совпадение
+`0,21,13,12,25,31,15,28,17,18,22,13,1,11,25,14,25,28,25,7,27,4,20,27,33,14,28,11,17,25,8,23,16,29,27,29,36,25,22,26,31,5,25,26` — check: comma-separated list, exact match

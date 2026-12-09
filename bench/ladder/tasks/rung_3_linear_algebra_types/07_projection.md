@@ -1,11 +1,11 @@
-# Ортогональная проекция на подпространство
+# Orthogonal projection onto a subspace
 
 - id: `ladder_rung_3/projection`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r3_projection`, number of spanning vectors k (in R^(k+2)) = 6, сид 3000
-- отбор: медиана 16692 ток., CV 0.11, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r3_projection`, number of spanning vectors k (in R^(k+2)) = 6, seed 3000
+- selection: median 16692 tok., CV 0.11, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 In R^8 with the standard dot product, let W be the subspace spanned by the 6 linearly independent vectors
@@ -26,6 +26,6 @@ Compute the orthogonal projection of b onto W. Give its 8 coordinates as one com
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`-14/15, -46/15, 71/15, 34/15, -2, 11/5, -1/15, -4/15` — проверка: список через запятую, точное совпадение
+`-14/15, -46/15, 71/15, 34/15, -2, 11/5, -1/15, -4/15` — check: comma-separated list, exact match

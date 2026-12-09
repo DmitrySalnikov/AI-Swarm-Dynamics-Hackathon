@@ -1,11 +1,11 @@
-# Сортировка слов по выдуманному алфавиту
+# Sorting words by an invented alphabet
 
 - id: `ladder_rung_1/linguistics`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1_ling_alphabet`, number of words = 79, сид 1000
-- отбор: медиана 19821 ток., CV 0.16, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1_ling_alphabet`, number of words = 79, seed 1000
+- selection: median 19821 tok., CV 0.16, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 An invented language uses only the following 12 letters, and its alphabetical order is (from first to last):
@@ -23,6 +23,6 @@ Give the sorted words separated by commas, first word first.
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`bozore,bopo,boriru,bipi,bir,bubob,bunou,buzizuo,nuribeb,nuritzi,nee,zin,zizzui,zipnn,zipipt,ziper,zipd,zitin,zitio,zir,ponozi,ponorbn,ponib,ponuzz,poneb,ponetd,poneu,ponkbk,potib,potinp,potiz,porik,tzopk,tzodu,tzkn,tzke,tio,tiu,teno,tenpdpe,tekzud,tedoi,rzrn,ribbbei,ribuz,rinbt,rit,rido,rubobuk,kbozour,kbozpuz,kboez,kboeood,kboepzrr,kbok,kbi,kbrer,kbkor,kndp,kndub,kndudu,konikb,kond,koi,kop,kotri,koe,kokn,kod,kize,kiori,kir,kiden,kuniti,kut,kuuzk,kurii,doneti,dozu` — проверка: список через запятую
+`bozore,bopo,boriru,bipi,bir,bubob,bunou,buzizuo,nuribeb,nuritzi,nee,zin,zizzui,zipnn,zipipt,ziper,zipd,zitin,zitio,zir,ponozi,ponorbn,ponib,ponuzz,poneb,ponetd,poneu,ponkbk,potib,potinp,potiz,porik,tzopk,tzodu,tzkn,tzke,tio,tiu,teno,tenpdpe,tekzud,tedoi,rzrn,ribbbei,ribuz,rinbt,rit,rido,rubobuk,kbozour,kbozpuz,kboez,kboeood,kboepzrr,kbok,kbi,kbrer,kbkor,kndp,kndub,kndudu,konikb,kond,koi,kop,kotri,koe,kokn,kod,kize,kiori,kir,kiden,kuniti,kut,kuuzk,kurii,doneti,dozu` — check: comma-separated list

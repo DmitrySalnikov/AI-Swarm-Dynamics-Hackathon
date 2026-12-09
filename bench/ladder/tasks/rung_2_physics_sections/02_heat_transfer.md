@@ -1,11 +1,11 @@
-# Теплопередача через многослойную стенку
+# Heat transfer through a composite wall
 
 - id: `ladder_rung_2/heat_transfer`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_composite_wall`, number of layers N = 8, сид 2000
-- отбор: медиана 14268 ток., CV 0.25, верно 8/8 (принята как максимально близкая: CV выше 0,25)
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_composite_wall`, number of layers N = 8, seed 2000
+- selection: median 14268 tok., CV 0.25, correct 8/8 (accepted as near-threshold: CV above 0.25)
 
-## Условие
+## Statement
 
 ```text
 A flat composite wall consists of 8 layers in perfect thermal contact, listed from the inside to the outside:
@@ -25,6 +25,6 @@ Find (1) the heat flux through the wall in W/m² (from inside to outside) and (2
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`6.46571,8.05568` — проверка: список через запятую (rel_tol 0.002)
+`6.46571,8.05568` — check: comma-separated list (rel_tol 0.002)

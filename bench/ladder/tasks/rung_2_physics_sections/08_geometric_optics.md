@@ -1,11 +1,11 @@
-# Изображение в системе тонких линз
+# Image formation in a thin-lens system
 
 - id: `ladder_rung_2/geometric_optics`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_thin_lenses`, number of lenses N = 100, сид 2001
-- отбор: медиана 13721 ток., CV 0.23, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_thin_lenses`, number of lenses N = 100, seed 2001
+- selection: median 13721 tok., CV 0.23, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 A coaxial optical system consists of 100 thin lenses in air, numbered 1 to 100 in the direction of light propagation (left to right). A point object is on the axis 21 cm to the left of lens 1.
@@ -118,6 +118,6 @@ Find the position of the final image formed by lens 100: its signed distance fro
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`-64` — проверка: число, точное совпадение
+`-64` — check: number, exact match

@@ -1,11 +1,11 @@
-# Остаток по кредиту с досрочными платежами
+# Loan balance with prepayments
 
 - id: `ladder_rung_1/finance`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1_fin_loan`, number of months = 84, сид 1000
-- отбор: медиана 17996 ток., CV 0.13, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1_fin_loan`, number of months = 84, seed 1000
+- selection: median 17996 tok., CV 0.13, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 A loan has an outstanding balance of $53947.92 at the start of month 1. The nominal annual interest rate is 7.80%, i.e. the monthly interest rate is 0.65%. Every month the following happens, in this order:
@@ -33,6 +33,6 @@ What is the outstanding balance at the end of month 84 (after all steps of month
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`26960.19` — проверка: число, точное совпадение
+`26960.19` — check: number, exact match

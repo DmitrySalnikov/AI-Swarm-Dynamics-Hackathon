@@ -1,11 +1,11 @@
-# Матрица оператора в новом базисе
+# Operator matrix in a new basis
 
 - id: `ladder_rung_3/change_of_basis`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r3_change_basis`, matrix size n = 6, сид 3000
-- отбор: медиана 15266 ток., CV 0.20, верно 8/8
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r3_change_basis`, matrix size n = 6, seed 3000
+- selection: median 15266 tok., CV 0.20, correct 8/8
 
-## Условие
+## Statement
 
 ```text
 A linear operator on R^6 has the matrix A in the standard basis. The columns of the matrix B form a new basis (det B = ±1).
@@ -31,6 +31,6 @@ Find the matrix of the operator in the new basis, C = B⁻¹·A·B. Give all 36 
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`-1, -2, -2, -6, 3, 2, 12, 8, 25, 27, 6, 11, -16, -9, -25, -28, -8, -11, 7, 5, 6, 10, 0, -1, 9, -2, 0, 4, 3, 10, 8, 9, 27, 26, 6, 7` — проверка: список через запятую, точное совпадение
+`-1, -2, -2, -6, 3, 2, 12, 8, 25, 27, 6, 11, -16, -9, -25, -28, -8, -11, 7, 5, 6, 10, 0, -1, 9, -2, 0, 4, 3, 10, 8, 9, 27, 26, 6, 7` — check: comma-separated list, exact match

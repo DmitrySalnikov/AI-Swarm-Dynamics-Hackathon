@@ -1,11 +1,11 @@
-# Равновесие Курно с неактивными фирмами
+# Cournot equilibrium with inactive firms
 
 - id: `ladder_rung_1/economics`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r1_econ_cournot`, number of firms = 176, сид 1000
-- отбор: медиана 21259 ток., CV 0.08, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r1_econ_cournot`, number of firms = 176, seed 1000
+- selection: median 21259 tok., CV 0.08, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 176 firms compete in quantities (Cournot) in a market with inverse demand P = 7861 − 5·Q, where Q is the total quantity. Each firm i has a constant marginal cost c_i and no fixed cost, and chooses its quantity q_i ≥ 0 simultaneously to maximise its own profit (P − c_i)·q_i. Marginal costs:
@@ -191,6 +191,6 @@ In the Nash equilibrium some high-cost firms may find it optimal to produce zero
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`16037/123` — проверка: число, точное совпадение
+`16037/123` — check: number, exact match

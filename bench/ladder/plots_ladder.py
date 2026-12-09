@@ -39,8 +39,8 @@ import select_tasks as S  # noqa: E402
 # every colour is paired with a marker shape, so identity never depends on colour alone
 BLUE, ORANGE, AQUA, GRAY = "#2a78d6", "#eb6834", "#1baf7a", "#8a8984"
 INK, INK2, GRID, BAND = "#0b0b0b", "#52514e", "#e4e3df", "#eef4fc"
-RUNG_TITLE = {1: "1 — далёкие", 2: "2 — физика", 3: "3 — линейная алгебра", 4: "4 — один шаблон"}
-REASON = {"медиана": "Д", "CV": "К", "верно": "П"}  # length, CV, correctness; "О" is added for overruns
+RUNG_TITLE = {1: "1 — distant", 2: "2 — physics", 3: "3 — linear algebra", 4: "4 — single template"}
+REASON = {"median": "L", "CV": "C", "correct": "A"}  # length, CV, accuracy; "O" is added for overruns
 TARGET, LO, HI, CV_MAX, YMAX = 20000, 10000, 25000, 0.25, 60000
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
@@ -64,7 +64,7 @@ def collect():
         rung = int(it["set"][-1])
         selected = key in final
         letters = "".join(sorted({v for w in s["why"] for kk, v in REASON.items() if w.startswith(kk) or kk in w},
-                                 key="ДКП".index)) + ("О" if s["cut"] else "")
+                                 key="LCA".index)) + ("O" if s["cut"] else "")
         status = ("near" if s["near"] else "final") if selected else ("passed" if s["pass"] else "rejected")
         label = (g.domain + ("_v2" if it["domain"].endswith("_v2") else "")) if rung != 4 else \
             "det_" + it["domain"].rsplit("_", 1)[-1]
@@ -117,7 +117,7 @@ def fig3_pool(tasks, name, in_band_only=False, title=None):
     fig, ax = plt.subplots(figsize=(max(12, 0.13 * len(tasks) + 4), 7.2))
     frame(ax, tasks)
     ax.axhspan(14000, 23000, color=BAND, zorder=0)
-    ax.text(1.002, 14000, "окно средней\n14–23 тыс.", transform=ax.get_yaxis_transform(), va="bottom", fontsize=8,
+    ax.text(1.002, 14000, "mean band\n14–23k", transform=ax.get_yaxis_transform(), va="bottom", fontsize=8,
             color=INK2)
     for i, t in enumerate(tasks):
         c, m = (BLUE, "o") if is_clean(t) else (GRAY, "v")
@@ -126,23 +126,23 @@ def fig3_pool(tasks, name, in_band_only=False, title=None):
         mx = max(r["length"] for r in t["runs"])
         ax.plot(i, min(mx, YMAX), "_", ms=7, mew=1.6, color=ORANGE, zorder=4)
         if mx > YMAX:
-            ax.text(i, YMAX + 800, f"{mx // 1000} тыс.", ha="center", va="bottom", fontsize=6.5, color=INK, rotation=90)
+            ax.text(i, YMAX + 800, f"{mx // 1000}k", ha="center", va="bottom", fontsize=6.5, color=INK, rotation=90)
     top = max(max(r["length"] for r in t["runs"]) for t in tasks)
     ax.set_ylim(0, YMAX + 6000 if top > YMAX else top * 1.08)
-    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f} тыс."))
-    ax.set_ylabel("⟨N_t⟩ ± δ(N_t), токенов")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f}k"))
+    ax.set_ylabel("⟨N_t⟩ ± δ(N_t), tokens")
     ax.set_xticks(range(len(tasks)))
     ax.set_xticklabels([f"{t['rung']}-{t['label']}" for t in tasks], rotation=90, fontsize=6 if len(tasks) > 150 else 7)
-    handles = [Line2D([], [], marker="o", ls="", mfc=BLUE, mec="white", ms=7, label="≥ 80 % верных и CV ≤ 0,25")]
+    handles = [Line2D([], [], marker="o", ls="", mfc=BLUE, mec="white", ms=7, label=">= 80% correct and CV <= 0.25")]
     if not all(is_clean(t) for t in tasks):
         handles.append(Line2D([], [], marker="v", ls="", mfc=GRAY, mec="white", ms=7,
-                              label="меньше 80 % верных или CV > 0,25"))
-    handles += [Line2D([], [], marker="_", ls="", color=ORANGE, ms=9, mew=1.6, label="самый длинный прогон задачи"),
-                Patch(color=BAND, label="окно средней 14–23 тыс.")]
+                              label="< 80% correct or CV > 0.25"))
+    handles += [Line2D([], [], marker="_", ls="", color=ORANGE, ms=9, mew=1.6, label="longest run of task"),
+                Patch(color=BAND, label="mean band 14–23k")]
     per = ", ".join(f"{k}: {sum(t['rung'] == k for t in tasks)}" for k in range(1, 5))
-    title = (f"Кандидаты со средней длиной 14–23 тыс., ≥ 80 % верных и CV ≤ 0,25 ({len(tasks)} задач; по ступеням {per})"
-             if in_band_only else f"Пул кандидатов ({len(tasks)} задач, {sum(len(t['runs']) for t in tasks)} прогонов)")
-    title = custom_title or title + ": внутри ступени — по возрастанию средней длины"
+    title = (f"Candidates with mean length 14–23k, >= 80% correct and CV <= 0.25 ({len(tasks)} tasks; per rung {per})"
+             if in_band_only else f"Candidate pool ({len(tasks)} tasks, {sum(len(t['runs']) for t in tasks)} runs)")
+    title = custom_title or title + ": within each rung, sorted by mean length"
     top_matter(fig, title, handles, ncol=4, top=0.86)
     save(fig, name)
 
@@ -174,17 +174,17 @@ def tick_labels(tasks, final_only):
     return labels
 
 
-STYLE = {"final": (BLUE, "o", "в итоговом наборе"),
-         "near": (BLUE, "D", "в итоговом наборе как «максимально близкая» (CV чуть выше 0,25)"),
-         "passed": (AQUA, "s", "прошла фильтры, не выбрана (медианы ступеней / одна задача на область)"),
-         "rejected": (GRAY, "v", "отсеяна; буквы — причина: Д длина, К CV, П правильность, О обрывы >60 тыс.")}
+STYLE = {"final": (BLUE, "o", "in final set"),
+         "near": (BLUE, "D", "in final set as near-threshold (CV slightly above 0.25)"),
+         "passed": (AQUA, "s", "passed filters, not selected (rung medians / one task per domain)"),
+         "rejected": (GRAY, "v", "rejected; reason codes: L length, C CV, A accuracy, O overrun >60k")}
 
 
 def length_band(ax):
     ax.axhspan(LO, HI, color=BAND, zorder=0)
     ax.axhline(TARGET, color=BLUE, lw=1.2, ls="--", zorder=1)
-    ax.text(1.002, TARGET, "цель 20 000", transform=ax.get_yaxis_transform(), va="center", fontsize=8, color=INK2)
-    ax.text(1.002, LO, "допустимо\n10–25 тыс.", transform=ax.get_yaxis_transform(), va="bottom",
+    ax.text(1.002, TARGET, "target 20,000", transform=ax.get_yaxis_transform(), va="center", fontsize=8, color=INK2)
+    ax.text(1.002, LO, "allowed\n10–25k", transform=ax.get_yaxis_transform(), va="bottom",
             fontsize=8, color=INK2)
 
 
@@ -201,22 +201,22 @@ def fig1(tasks, final_only, name):
             ax.text(i, min(t["mean"] + t["std"], YMAX) + 900, t["letters"], ha="center", va="bottom", fontsize=7,
                     color=INK2, rotation=90)
     ax.set_ylim(0, min(YMAX + 6000, max(t["mean"] + t["std"] for t in tasks) * 1.12 + 4000))
-    ax.set_ylabel("⟨N_t⟩ ± δ(N_t), токенов")
-    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f} тыс."))
+    ax.set_ylabel("⟨N_t⟩ ± δ(N_t), tokens")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f}k"))
     n_runs = sum(len(t["runs"]) for t in tasks)
-    title = (("Итоговые 40 задач" if final_only else f"Все кандидаты основного отбора ({len(tasks)})")
-             + f": средняя длина решения и разброс по прогонам ({n_runs} прогонов)")
+    title = (("Final 40 tasks" if final_only else f"All main-selection candidates ({len(tasks)})")
+             + f": mean solution length and spread across runs ({n_runs} runs)")
     statuses = [s for s in STYLE if any(t["status"] == s for t in tasks)]
     handles = [Line2D([], [], marker=STYLE[s][1], ls="", mfc=STYLE[s][0], mec="white", ms=8, label=STYLE[s][2])
-               for s in statuses] + [Patch(color=BAND, label="допустимый диапазон длины"),
+               for s in statuses] + [Patch(color=BAND, label="allowed length range"),
                                      Line2D([], [], marker="o", ls="", mfc="none", mec=ORANGE, ms=10, mew=1.6,
-                                            label="CV в [0,25; 0,26] — пограничные (значение подписано)")]
+                                            label="CV in [0.25, 0.26] — borderline (annotated)")]
     top_matter(fig, title, handles, ncol=2, top=0.83)
     # CV panel
     frame(axc, tasks, top_labels=False)
     axc.axhline(CV_MAX, color=ORANGE, lw=1.2, ls="--", zorder=1)
     n_border = 0
-    axc.text(1.002, CV_MAX, "порог 0,25", transform=axc.get_yaxis_transform(), va="center", fontsize=8, color=INK2)
+    axc.text(1.002, CV_MAX, "threshold 0.25", transform=axc.get_yaxis_transform(), va="center", fontsize=8, color=INK2)
     for i, t in enumerate(tasks):
         c, m, _ = STYLE[t["status"]]
         axc.vlines(i, 0, t["cv"], color=c, lw=1.4, zorder=2)
@@ -271,21 +271,21 @@ def fig2(tasks, final_only, name):
     else:
         ax.set_ylim(0, max(r["length"] for r in runs) * 1.1)
     ax.set_yticks([v for v in range(0, int(ax.get_ylim()[1]) + 1, 10000)])
-    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f} тыс."))
-    ax.set_ylabel("N_t — длина одного прогона, токенов")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1000:.0f}k"))
+    ax.set_ylabel("N_t — single-run length, tokens")
     n_runs = sum(len(t["runs"]) for t in tasks)
-    title = (("Итоговые 40 задач" if final_only else f"Все кандидаты основного отбора ({len(tasks)})")
-             + f": каждый прогон ({n_runs}); серая полоса — от минимума до максимума")
-    handles = [Line2D([], [], marker="o", ls="", mfc=BLUE, mec="white", ms=7, label="верный ответ")]
+    title = (("Final 40 tasks" if final_only else f"All main-selection candidates ({len(tasks)})")
+             + f": individual runs ({n_runs}); gray bar shows min to max")
+    handles = [Line2D([], [], marker="o", ls="", mfc=BLUE, mec="white", ms=7, label="correct answer")]
     if has_wrong:
-        handles.append(Line2D([], [], marker="v", ls="", mfc=ORANGE, mec="white", ms=7, label="неверный ответ"))
+        handles.append(Line2D([], [], marker="v", ls="", mfc=ORANGE, mec="white", ms=7, label="wrong answer"))
     if has_empty:
-        handles.append(Line2D([], [], marker="X", ls="", mfc=ORANGE, mec=INK, ms=8, label="нет видимого ответа (неверно)"))
+        handles.append(Line2D([], [], marker="X", ls="", mfc=ORANGE, mec=INK, ms=8, label="no visible answer (wrong)"))
     if has_cut:
         handles.append(Line2D([], [], marker=r"$\uparrow$", ls="", color=ORANGE, ms=9,
-                              label="длиннее 60 тыс. (обрыв по длине, неверно) — значение подписано"))
+                              label="over 60k (length overrun, wrong) — annotated"))
     if not final_only:
-        handles.append(Patch(color="#f3f1ea", label="задача в итоговом наборе"))
+        handles.append(Patch(color="#f3f1ea", label="task in final set"))
     top_matter(fig, title, handles, ncol=3, top=0.86)
     ax.set_xticks(range(len(tasks)))
     ax.set_xticklabels(tick_labels(tasks, final_only), rotation=90, fontsize=7 if not final_only else 8)
@@ -317,12 +317,12 @@ def main():
     for sub, tt, fo in (("all", tasks, False), ("final", final, True)):
         fig1(tt, fo, f"fig1_overview_{sub}")
         fig2(tt, fo, f"fig2_runs_{sub}")
-    for sub, tt in (("все кандидаты", tasks), ("итоговые", final)):
+    for sub, tt in (("all candidates", tasks), ("final", final)):
         runs = [r for t in tt for r in t["runs"]]
-        print(f"{sub}: задач {len(tt)}, прогонов {len(runs)}, длиннее 60 тыс. {sum(r['cut'] for r in runs)}, "
-              f"без видимого ответа {sum(r['file'].endswith('.failed.json') for r in runs)}, "
-              f"по ступеням {[sum(t['rung'] == k for t in tt) for k in range(1, 5)]}, "
-              f"статусы {dict((s, sum(t['status'] == s for t in tt)) for s in STYLE)}")
+        print(f"{sub}: tasks {len(tt)}, runs {len(runs)}, over 60k {sum(r['cut'] for r in runs)}, "
+              f"no visible answer {sum(r['file'].endswith('.failed.json') for r in runs)}, "
+              f"per rung {[sum(t['rung'] == k for t in tt) for k in range(1, 5)]}, "
+              f"statuses {dict((s, sum(t['status'] == s for t in tt)) for s in STYLE)}")
 
 
 if __name__ == "__main__":

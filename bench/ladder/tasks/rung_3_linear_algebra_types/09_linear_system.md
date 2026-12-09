@@ -1,11 +1,11 @@
-# Решение системы линейных уравнений
+# Solving a system of linear equations
 
 - id: `ladder_rung_3/linear_system`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r3_solve`, matrix size n = 10, сид 3000
-- отбор: медиана 16674 ток., CV 0.14, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r3_solve`, matrix size n = 10, seed 3000
+- selection: median 16674 tok., CV 0.14, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 Consider the following 10×10 integer matrix A and vector b.
@@ -39,6 +39,6 @@ Solve the linear system A x = b (it has a unique solution). Give x_1, …, x_n a
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`3, -47, -21, 22, 9/2, -8, 13, -3, 6, -10` — проверка: список через запятую, точное совпадение
+`3, -47, -21, 22, 9/2, -8, 13, -3, 6, -10` — check: comma-separated list, exact match

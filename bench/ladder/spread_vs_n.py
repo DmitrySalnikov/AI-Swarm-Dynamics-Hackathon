@@ -105,15 +105,15 @@ def main():
         a.set_axisbelow(True)
         for s in ("top", "right"):
             a.spines[s].set_visible(False)
-        a.set_xlabel("n — сколько задач (разных тем) берём на ступень")
-    ax.set_ylabel("наибольшая средняя / наименьшая средняя")
-    ax.set_title("Разброс средних длин в лучшем наборе", loc="left", fontsize=10.5)
-    ax2.set_ylabel("самый длинный прогон в наборе, тыс. токенов")
-    ax2.set_title("Самый длинный отдельный прогон в этом наборе", loc="left", fontsize=10.5)
+        a.set_xlabel("n — number of tasks (distinct topics) per rung")
+    ax.set_ylabel("max mean / min mean")
+    ax.set_title("Spread of mean lengths in the best set", loc="left", fontsize=10.5)
+    ax2.set_ylabel("longest single run in set, k tokens")
+    ax2.set_title("Longest single run in this set", loc="left", fontsize=10.5)
     handles = [Line2D([], [], color=MARKERS[k][1], marker=MARKERS[k][0], mec="white", ms=7, lw=1.6,
-                      label=f"{P.RUNG_TITLE[k]} (тем: {max(p[0] for p in curves[k])})") for k in curves]
-    P.top_matter(fig, "Что будет, если брать больше задач: лучший достижимый разброс при n разных темах "
-                      "(≥ 80 % верных, CV ≤ 0,25" + (", средняя 14–23 тыс.)" if band else ")"), handles, ncol=4, top=0.80)
+                      label=f"{P.RUNG_TITLE[k]} (topics: {max(p[0] for p in curves[k])})") for k in curves]
+    P.top_matter(fig, "Effect of taking more tasks: best achievable spread for n distinct topics "
+                      "(>= 80% correct, CV <= 0.25" + (", mean 14–23k)" if band else ")"), handles, ncol=4, top=0.80)
     P.save(fig, f"fig5_spread_vs_n{sfx}")
     for k, pts in curves.items():
         print(f"rung {k}: " + ", ".join(f"n={n}: {r:.2f}" for n, r, _ in pts if n in (5, 10, 12, 14, 16, 18, 20, 22)))

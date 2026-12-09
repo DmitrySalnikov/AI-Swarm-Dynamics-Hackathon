@@ -1,11 +1,11 @@
-# Длины волн водородоподобных ионов
+# Wavelengths of hydrogen-like ions
 
 - id: `ladder_rung_2/atomic_physics`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_hydrogenlike_lines`, number of transitions K = 35, сид 2000
-- отбор: медиана 18857 ток., CV 0.17, верно 5/5
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_hydrogenlike_lines`, number of transitions K = 35, seed 2000
+- selection: median 18857 tok., CV 0.17, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 For each of the following 35 transitions in a hydrogen-like ion (one electron, nuclear charge Z), find the wavelength of the emitted photon. Use the Rydberg formula 1/λ = R·Z²·(1/n_f² − 1/n_i²) with R = 1.0973731568·10^7 m⁻¹ (infinitely heavy nucleus; ignore reduced-mass, fine-structure and all other corrections).
@@ -51,6 +51,6 @@ Give the 35 wavelengths in nanometres, each with 4 significant figures, in the o
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`62.792,30.3756,62.792,60.1375,2.60362,121.502,102.518,207.106,44.8663,44.1008,19.4764,1012.52,2624.45,10.8002,8.10015,6.20168,164.028,1735.75,3.88807,192.861,2624.45,60.1375,51.4876,541.237,76.2966,24.3005,80.0918,3037.56,84.3766,11.3908,7.93484,164.028,52.0724,8.10015,26.5096` — проверка: список через запятую (rel_tol 0.002)
+`62.792,30.3756,62.792,60.1375,2.60362,121.502,102.518,207.106,44.8663,44.1008,19.4764,1012.52,2624.45,10.8002,8.10015,6.20168,164.028,1735.75,3.88807,192.861,2624.45,60.1375,51.4876,541.237,76.2966,24.3005,80.0918,3037.56,84.3766,11.3908,7.93484,164.028,52.0724,8.10015,26.5096` — check: comma-separated list (rel_tol 0.002)

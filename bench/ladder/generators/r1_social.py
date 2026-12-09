@@ -418,19 +418,19 @@ def verify_ols(data):
 
 
 GENS = [
-    Gen("r1_fin_loan", "loan_balance", "finance", "Остаток по кредиту с досрочными платежами",
+    Gen("r1_fin_loan", "loan_balance", "finance", "Loan balance with prepayments",
         "number of months", grid=list(range(3, 121)), probe=(12, 30), make=make_loan, verify=verify_loan),
-    Gen("r1_fin_irr", "irr", "finance", "Внутренняя норма доходности", "number of cash flows after t=0",
+    Gen("r1_fin_irr", "irr", "finance", "Internal rate of return", "number of cash flows after t=0",
         grid=list(range(2, 41)), probe=(5, 12), make=make_irr, verify=verify_irr),
-    Gen("r1_econ_cournot", "cournot_oligopoly", "economics", "Равновесие Курно с неактивными фирмами",
+    Gen("r1_econ_cournot", "cournot_oligopoly", "economics", "Cournot equilibrium with inactive firms",
         "number of firms", grid=list(range(3, 201)), probe=(40, 120), make=make_cournot, verify=verify_cournot),
-    Gen("r1_econ_dwl", "tax_deadweight_loss", "economics", "Безвозвратные потери от налога",
+    Gen("r1_econ_dwl", "tax_deadweight_loss", "economics", "Deadweight loss from taxation",
         "number of linear segments", grid=list(range(3, 121)), probe=(15, 45), make=make_dwl, verify=verify_dwl),
-    Gen("r1_ling_numerals", "invented_numerals", "linguistics", "Числительные выдуманного языка",
+    Gen("r1_ling_numerals", "invented_numerals", "linguistics", "Numerals of an invented language",
         "number of words to decode", grid=list(range(1, 61)), probe=(6, 25), make=make_numerals,
         verify=verify_numerals),
-    Gen("r1_ling_alphabet", "invented_alphabet_sort", "linguistics", "Сортировка слов по выдуманному алфавиту",
+    Gen("r1_ling_alphabet", "invented_alphabet_sort", "linguistics", "Sorting words by an invented alphabet",
         "number of words", grid=list(range(4, 101)), probe=(12, 30), make=make_alphabet, verify=verify_alphabet),
-    Gen("r1_stat_ols", "ols_regression", "statistics", "Точная МНК-регрессия", "number of data points",
+    Gen("r1_stat_ols", "ols_regression", "statistics", "Exact OLS regression", "number of data points",
         grid=list(range(4, 151)), probe=(15, 40), make=make_ols, verify=verify_ols),
 ]

@@ -1,11 +1,11 @@
-# Давление в трубопроводе
+# Pressure in a pipeline
 
 - id: `ladder_rung_2/fluid_dynamics`
-- источник: own generator (answer computed by code); лицензия: CC BY-NC-SA 4.0 (this repository)
-- генератор: `r2_pipeline_bernoulli`, number of sections N = 6, сид 2001
-- отбор: медиана 19964 ток., CV 0.25, верно 8/8 (принята как максимально близкая: CV выше 0,25)
+- source: own generator (answer computed by code); license: CC BY-NC-SA 4.0 (this repository)
+- generator: `r2_pipeline_bernoulli`, number of sections N = 6, seed 2001
+- selection: median 19964 tok., CV 0.25, correct 8/8 (accepted as near-threshold: CV above 0.25)
 
-## Условие
+## Statement
 
 ```text
 Water (density 1000 kg/m³, incompressible) flows steadily at a volume flow rate of 7 L/s through a pipeline of 6 sections connected one after another:
@@ -23,6 +23,6 @@ Find the absolute pressure in section 6, in kPa, with 4 significant figures.
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`286.243` — проверка: число (rel_tol 0.002)
+`286.243` — check: number (rel_tol 0.002)

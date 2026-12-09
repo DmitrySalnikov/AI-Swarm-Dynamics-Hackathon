@@ -20,25 +20,25 @@ RUNG4_GEN, RUNG4_N = "la_det_e4", 30
 DET_GENS = {"la_det", "la_det_e4", "la_det_e20"}  # one of them is used on rungs 1, 3, 4 (RUNG4_GEN)
 
 OVERRIDE = {
-    "la_det_e4": (6, "n=6: 15 514 и 17 661 ток.; n=7 по росту ~n³ дал бы ~26 тыс."),
-    "bio_gc": (380, "калибровка двухмодальна (300 нт → 5,1–5,5 тыс., 400 нт → 43 тыс.); прежние 4 прогона "
-                    "этой модели на 372 нт: медиана 20 227, CV 0,19"),
-    "r2_composite_wall": (8, "2 слоя → 4–7 тыс., 15–40 слоёв → 26–27 тыс.; подгонка (22) дала бы ~26 тыс."),
+    "la_det_e4": (6, "n=6: 15,514 and 17,661 tok.; n=7 with ~n^3 growth would give ~26k"),
+    "bio_gc": (380, "calibration is bimodal (300 nt -> 5.1-5.5k, 400 nt -> 43k); earlier 4 runs "
+                    "of this model at 372 nt: median 20,227, CV 0.19"),
+    "r2_composite_wall": (8, "2 layers -> 4-7k, 15-40 layers -> 26-27k; fit (22) would give ~26k"),
 }
 EXCLUDE = {
-    "r1_ling_numerals": "длина не растёт с p: 3,7–5,8 тыс. при p = 6–25",
-    "r2_rc_switching": "уже при минимальном p = 3: 23,8 и 44,5 тыс.; при p = 10–24 — 48–53 тыс.",
-    "r2_point_charges": "уже при минимальном p = 2: 32,5 и 40,7 тыс.",
-    "r2_decay_chain": "уже при минимальном p = 2: 32,2 и 33,0 тыс.",
-    "r2_gas_cycle": "27–33 тыс. при p = 8–16, длина почти не зависит от p",
-    "r3_eigen": "скачок: n = 3 → 0,7–0,9 тыс., n = 4–5 → 29–32 тыс.",
-    "r3_cholesky": "на верхней границе сетки (n = 10) 7,2–9,1 тыс.; рост ~n^1.1",
-    "r2d_ugp_thermodynamics": "UGPhysics: верно 1 из 4; эталоны опираются на неуказанные допущения",
-    "r2d_ugp_quantum": "UGPhysics: верно 1 из 4 (только при p = 2)",
-    "r2d_ugp_optics": "UGPhysics: верно 0 из 4; есть недоопределённые условия",
-    "r2d_ugp_electromagnetism": "UGPhysics: верно 0 из 4; эталон считает катушку длинным соленоидом вопреки условию",
-    "r2d_ugp_atomic": "UGPhysics: верно 0 из 4; спорный эталон (NaCl: 2a вместо 2·d111)",
-    "r2d_tqa_modern": "TheoremQA modern: верно 0 из 3 при p = 4–5",
+    "r1_ling_numerals": "length does not grow with p: 3.7-5.8k at p = 6-25",
+    "r2_rc_switching": "already at minimum p = 3: 23.8 and 44.5k; at p = 10-24: 48-53k",
+    "r2_point_charges": "already at minimum p = 2: 32.5 and 40.7k",
+    "r2_decay_chain": "already at minimum p = 2: 32.2 and 33.0k",
+    "r2_gas_cycle": "27-33k at p = 8-16, length barely depends on p",
+    "r3_eigen": "jump: n = 3 -> 0.7-0.9k, n = 4-5 -> 29-32k",
+    "r3_cholesky": "at upper grid bound (n = 10): 7.2-9.1k; ~n^1.1 growth",
+    "r2d_ugp_thermodynamics": "UGPhysics: 1/4 correct; reference answers rely on unstated assumptions",
+    "r2d_ugp_quantum": "UGPhysics: 1/4 correct (only at p = 2)",
+    "r2d_ugp_optics": "UGPhysics: 0/4 correct; under-specified problem statements",
+    "r2d_ugp_electromagnetism": "UGPhysics: 0/4 correct; reference treats coil as long solenoid contrary to statement",
+    "r2d_ugp_atomic": "UGPhysics: 0/4 correct; disputed reference (NaCl: 2a instead of 2*d111)",
+    "r2d_tqa_modern": "TheoremQA modern: 0/3 correct at p = 4-5",
 }
 
 
@@ -50,17 +50,17 @@ def plan():
         if g.name in DET_GENS and g.name != RUNG4_GEN:
             continue
         best, pstar, model, note = calibrate.choose(g, res)
-        value, why = OVERRIDE.get(g.name, (best, f"калибровка: {model}, p*≈{pstar:.3g}" if pstar else "калибровка"))
+        value, why = OVERRIDE.get(g.name, (best, f"calibration: {model}, p*~{pstar:.3g}" if pstar else "calibration"))
         rows.append(dict(name=g.name, rungs=g.rungs, value=value, why=why, excluded=EXCLUDE.get(g.name), gen=g))
     return rows
 
 
 def main():
     rows = plan()
-    items, md = [], ["| Генератор | Ступени | Значение | Почему | В шаг 3 |", "|---|---|---|---|---|"]
+    items, md = [], ["| Generator | Rungs | Value | Reason | In step 3 |", "|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| {r['name']} | {','.join(map(str, r['rungs']))} | {r['value']} | {r['why']} | "
-                  f"{'нет — ' + r['excluded'] if r['excluded'] else 'да'} |")
+                  f"{'no — ' + r['excluded'] if r['excluded'] else 'yes'} |")
         if r["excluded"]:
             continue
         for k in r["rungs"]:

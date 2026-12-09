@@ -1,11 +1,11 @@
-# Пакет задач TheoremQA: механика
+# TheoremQA problem batch: mechanics
 
 - id: `ladder_rung_2/mechanics`
-- источник: TheoremQA, physics, subfields Kinetics, Classic/Celestial/Fluid mechanics; problem ids in task data; лицензия: MIT
-- генератор: `r2d_tqa_mechanics`, number of problems in the bundle p = 4, сид 2000
-- отбор: медиана 10796 ток., CV 0.07, верно 5/5
+- source: TheoremQA, physics, subfields Kinetics, Classic/Celestial/Fluid mechanics; problem ids in task data; license: MIT
+- generator: `r2d_tqa_mechanics`, number of problems in the bundle p = 4, seed 2000
+- selection: median 10796 tok., CV 0.07, correct 5/5
 
-## Условие
+## Statement
 
 ```text
 Below are 4 independent physics problems on mechanics (kinematics, dynamics, gravitation, fluids). Solve each of them.
@@ -31,6 +31,6 @@ Give the final answer as a comma-separated list of 4 numbers, one per problem in
 Think it through, then finish with a final line of the form `ANSWER: <your answer>`.
 ```
 
-## Эталон
+## Reference answer
 
-`7.6,12,1.33,4.15` — проверка: список через запятую (rel_tol 0.04)
+`7.6,12,1.33,4.15` — check: comma-separated list (rel_tol 0.04)
